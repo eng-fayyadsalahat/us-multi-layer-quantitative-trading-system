@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ file_name }} — Results</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<header class="header">
+
+    <div>
+        <h1>{{ strategy.replace('_', ' ').title() }}</h1>
+        <p>{{ file_name }}</p>
+    </div>
+
+    <a
+        href="{{ url_for('STRATEGY', strategy_name=strategy) }}"
+        class="back-button"
+    >
+        Back to Strategy
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    {% if result.type == "table" %}
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Rows</span>
+            <strong>{{ result.total_rows }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Columns</span>
+            <strong>{{ result.total_columns }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Preview Rows</span>
+            <strong>{{ result.rows|length }}</strong>
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <h2>Data Preview</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        {% for column in result.columns %}
+                        <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in result.rows %}
+
+                    <tr>
+                        {% for value in row %}
+                        <td>{{ value if value is not none else '' }}</td>
+                        {% endfor %}
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="note">
+            Displaying up to 100 rows.
+        </p>
+
+    </section>
+
+
+    {% elif result.type == "json" %}
+
+    <section class="section">
+
+        <h2>JSON Data</h2>
+
+        <pre>{{ result.data | tojson(indent=4) }}</pre>
+
+    </section>
+
+
+    {% elif result.type == "array" %}
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <span>Shape</span>
+            <strong>{{ result.shape }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span>Data Type</span>
+            <strong>{{ result.dtype }}</strong>
+        </div>
+
+    </section>
+
+    <section class="section">
+
+        <h2>Array Preview</h2>
+
+        <pre>{{ result.preview | tojson(indent=4) }}</pre>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+
+</body>
+</html>

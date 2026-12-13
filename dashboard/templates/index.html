@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quantitative Trading Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+<header class="header">
+
+    <div>
+        <h1>Quantitative Trading System</h1>
+        <p>Strategy Results Dashboard</p>
+    </div>
+
+    <span class="readonly">READ ONLY</span>
+
+</header>
+
+
+<main class="container">
+
+    <section class="section">
+
+        <h2>Strategies</h2>
+
+        <div class="strategy-grid">
+
+            {% for strategy in strategies %}
+
+            <a
+                href="{{ url_for('STRATEGY', strategy_name=strategy) }}"
+                class="strategy-card
+                {% if selected_strategy == strategy %}active{% endif %}"
+            >
+
+                <h3>{{ strategy.replace('_', ' ').title() }}</h3>
+
+                <span>View Results →</span>
+
+            </a>
+
+            {% else %}
+
+            <p class="empty">No strategies found.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    {% if selected_strategy %}
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>
+                {{ selected_strategy.replace('_', ' ').title() }}
+                Results
+            </h2>
+
+            <span class="file-count">
+                {{ files|length }} Files
+            </span>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>File Name</th>
+                        <th>Type</th>
+                        <th>Size (MB)</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for file in files %}
+
+                    <tr>
+
+                        <td>{{ file.name }}</td>
+
+                        <td>
+                            <span class="badge">
+                                {{ file.type }}
+                            </span>
+                        </td>
+
+                        <td>{{ file.size }}</td>
+
+                        <td>
+
+                            <a
+                                class="view-button"
+                                href="{{ url_for(
+                                    'VIEW_FILE',
+                                    strategy_name=selected_strategy,
+                                    file_name=file.name
+                                ) }}"
+                            >
+                                View
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4">No result files found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+
+<footer>
+    Quantitative Trading System · Results Viewer
+</footer>
+
+</body>
+</html>

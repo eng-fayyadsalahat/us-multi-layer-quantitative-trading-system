@@ -1,0 +1,55 @@
+# US Multi-Layer Quantitative Trading System
+
+# Data Processing
+numpy
+pandas
+scipy
+pyarrow
+fastparquet
+
+# Machine Learning
+scikit-learn
+xgboost
+catboost
+
+# Financial and Economic Data
+yfinance
+pandas-datareader
+fredapi
+requests
+requests-cache
+beautifulsoup4
+lxml
+
+# Database
+duckdb
+sqlalchemy
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Statistical Analysis
+statsmodels
+
+# Jupyter
+jupyter
+notebook
+ipykernel
+
+# Utilities
+python-dateutil
+pytz
+tqdm
+joblib
+openpyxl
+python-dotenv
+PyYAML
+tenacity
+
+# Dashboard
+flask
+
+# Google Drive
+gdown
